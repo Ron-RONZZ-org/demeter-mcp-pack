@@ -2,7 +2,12 @@ name: Image
 
 on:
   push:
-    branches: [ronzz/deploy]
+    branches: [main]
+    # Docs-only merges do not rebuild or redeploy the image.
+    paths-ignore:
+      - '**/*.md'
+      - 'LICENSE'
+      - 'docs/**'
   workflow_dispatch:
 
 env:
